@@ -2,6 +2,44 @@
   margin: 0 auto;
   max-width: 1920px;
   background-color: white;
+  // 对比模式：整页铺满视口，表格占剩下的高度
+  &.is-compare {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    .about {
+      padding: 4px 16px;
+      flex-shrink: 0;
+      .icon {
+        padding-left: 0;
+        img { height: 22px; }
+      }
+      .about-header {
+        margin-bottom: 0;
+      }
+      .content {
+        margin-left: 10px;
+        .title { font-size: 16px; }
+        .thumbs-up { display: none; }
+      }
+      .copyright-group {
+        display: none;
+      }
+      @media (max-width: 768px) {
+        flex-flow: row nowrap;
+        padding: 4px 12px;
+        align-items: center;
+      }
+    }
+    .filter-list {
+      flex-shrink: 0;
+    }
+    .compare-board {
+      flex: 1;
+      min-height: 0;
+    }
+  }
   @media (max-width: 450px){
     body{
       background-color: $color-border;

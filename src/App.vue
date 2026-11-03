@@ -1,10 +1,17 @@
 <template>
-    <div class="container">
+    <div :class="['container', { 'is-compare': isCompareView }]">
         <About @toggleShare="toggleShare"/>
 
-        <FilterList @FlipPenal="flipPanel" :iPhonesOrigin="iPhonesOrigin" @updateShowingDevices="updateShowingDevices"/>
+        <FilterList
+            ref="filter"
+            :viewMode="viewMode"
+            @FlipPenal="flipPanel"
+            :iPhonesOrigin="iPhonesOrigin"
+            @updateShowingDevices="updateShowingDevices"
+            @changeView="viewMode = $event"
+        />
 
-        <SwitchButton @click="flipPanel" v-if="!isDonationShowed"/>
+        <SwitchButton @click="flipPanel" v-if="!isDonationShowed && !isCompareView"/>
 
         <transition
             enter-active-class="animate__animated animate__slideInLeft"
@@ -18,7 +25,13 @@
 
 <!--        <Opening/>-->
 
-        <div class="iphone-list">
+        <!-- 选中 2 台及以上时，默认用对比表把同一参数排成一行 -->
+        <CompareBoard
+            v-if="selectedNames.length >= 2 && viewMode === 'compare'"
+            :iphones="iPhones"
+            @remove="removeCompared"
+        />
+        <div class="iphone-list" v-else>
             <div class="iphone" v-for="(iphone, index) in iPhones" :key="index">
                 <div class="ref-content" v-if="!iphone.isTitleOnly">
                     <section class="main">
@@ -195,7 +208,7 @@
                 </div>
             </div>
         </div>
-        <iPhoneFooter/>
+        <iPhoneFooter v-if="!isCompareView"/>
         <Share/>
     </div>
 </template>
@@ -227,10 +240,12 @@ import SwitchButton from "@/parts/SwitchButton";
 import Opening from "@/parts/Opening.vue";
 import SvgCamera3Radar15 from "@/svg/SvgCamera3Radar15";
 import ScoreBar from "@/parts/ScoreBar.vue";
+import CompareBoard from "@/parts/CompareBoard.vue";
 
 export default {
     components: {
         BatteryItem,
+        CompareBoard,
         ScoreBar,
         SvgCamera3Radar15,
         Opening,
@@ -259,6 +274,7 @@ export default {
 
             // 机型信息筛选
             selectedNames: [], // 已选中的名字
+            viewMode: 'compare', // compare 对比表 / card 原来的卡片
 
             tags: [],
             keyword: '',
@@ -329,8 +345,13 @@ export default {
                 this.selectedNames = selectedNames
                 this.iPhones = this.selectedNames.map(name => this.deviceMap.get(name))
             } else {
+                this.selectedNames = []
                 this.iPhones = [...this.iPhonesOrigin]
             }
+        },
+        // 对比表移除一列时，同步取消上方标签
+        removeCompared(name) {
+            this.$refs.filter.filterTagToggle(name)
         },
     },
     computed: {
@@ -342,6 +363,10 @@ export default {
                 }
             })
             return max
+        },
+        // 对比表铺满剩余视口时，收起页脚和捐赠按钮
+        isCompareView() {
+            return this.selectedNames.length >= 2 && this.viewMode === 'compare'
         }
     }
 }

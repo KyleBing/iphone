@@ -15,7 +15,8 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve --mode develop",
-    "build": "vue-cli-service build --mode production"
+    "build": "vue-cli-service build --mode production",
+    "deploy": "./deploy.sh"
   },
   "dependencies": {
     "axios": "^1.2.1",
