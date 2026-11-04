@@ -6098,9 +6098,9 @@ const iPhone17 = [
         price: "",
     },
     {
-        name: "iPhone 17 Air",
-        name_short: "17 Air",
-        name_mini: "17A",
+        name: "iPhone Air",
+        name_short: "Air",
+        name_mini: "Air",
         hardwareName: 'iPhone18,4',
         isTitleOnly: false,
         pic: `${BASE_URL}Foqnm7oXdt0ZFV7hRFF_eVjxjVBz`,
@@ -6132,7 +6132,7 @@ const iPhone17 = [
         },
         gpu: {
             model: "Apple",
-            core: 6
+            core: 5 // Air 的 A19 Pro 是 5 核 GPU，Pro 才是 6 核
         },
         sim: [
             {name: '国内', type: '双eSim'},
@@ -6192,10 +6192,10 @@ const iPhone17 = [
             ]
         },
         colors: [
-            {name: '蓝色', color: '#e3f1fa'},
-            {name: '金色', color: '#faf2e3'},
-            {name: '白色', color: '#fcfcfc'},
-            {name: '黑色', color: '#000'},
+            {name: '天蓝色', color: '#e3f1fa'},
+            {name: '浅金色', color: '#faf2e3'},
+            {name: '云白色', color: '#fcfcfc'},
+            {name: '深空黑色', color: '#000'},
         ],
         charge: [
             {name: '充电口', power: '20w'},
